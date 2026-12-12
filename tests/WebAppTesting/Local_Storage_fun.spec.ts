@@ -1,7 +1,7 @@
 import {chromium } from '@playwright/test'
 
 async function saveAdminStorage() {
-    let browser = await chromium.launch({headless: false});
+    let browser = await chromium.launch({ headless: true });
     let context = await browser.newContext();
     let page = await context.newPage();
 
@@ -20,7 +20,7 @@ async function saveAdminStorage() {
 }
 
 async function saveUserStorage() {
-    let browser = await chromium.launch({headless: false});
+    let browser = await chromium.launch({ headless: true });
     let context = await browser.newContext();
     let page = await context.newPage();
 
