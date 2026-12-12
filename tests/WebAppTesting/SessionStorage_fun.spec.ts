@@ -2,7 +2,7 @@ import { chromium } from '@playwright/test'
 import fs from 'fs'
 
 async function saveAdminSessionStorage() {
-    let browser = await chromium.launch({ headless: false });
+    let browser = await chromium.launch({ headless: true });
     let context = await browser.newContext();
     let page = await context.newPage();
 
@@ -28,7 +28,7 @@ async function saveAdminSessionStorage() {
 }
 
 async function saveUserSessionStorage() {
-    let browser = await chromium.launch({ headless: false });
+    let browser = await chromium.launch({ headless: true });
     let context = await browser.newContext();
     let page = await context.newPage();
 
