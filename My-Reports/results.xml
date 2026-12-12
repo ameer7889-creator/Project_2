@@ -1,0 +1,76 @@
+<testsuites id="" name="" tests="6" failures="1" skipped="1" errors="0" time="12.426602999999998">
+<testsuite name="ReportingTests.spec.ts" timestamp="2026-11-27T17:17:59.991Z" hostname="chromium" tests="6" failures="1" skipped="1" time="32.693" errors="0">
+<testcase name="demowebshop Home Page Tests › @P2 @Regression logotest" classname="ReportingTests.spec.ts" time="5.393">
+</testcase>
+<testcase name="demowebshop Home Page Tests › @P2 @Regression title test" classname="ReportingTests.spec.ts" time="5.021">
+</testcase>
+<testcase name="demowebshop User Login Tests › @P1 @Sanity Login test with in-valid credentials" classname="ReportingTests.spec.ts" time="5.462">
+</testcase>
+<testcase name="demowebshop User Login Tests › @P1 @Sanity Login test with valid credentials" classname="ReportingTests.spec.ts" time="6.338">
+</testcase>
+<testcase name="demowebshop User Login Tests › @P2 @Regression demowebshop search test" classname="ReportingTests.spec.ts">
+<properties>
+<property name="skip" value="">
+</property>
+</properties>
+<skipped>
+</skipped>
+</testcase>
+<testcase name="demowebshop User Login Tests › @P1 @Sanity demoblaze Login test" classname="ReportingTests.spec.ts" time="10.479">
+<system-out>
+<![CDATA[
+[[ATTACHMENT|../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/test-failed-1.png]]
+
+[[ATTACHMENT|../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/video.webm]]
+
+[[ATTACHMENT|../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/error-context.md]]
+
+[[ATTACHMENT|../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/trace.zip]]
+]]>
+</system-out>
+<failure message="expect(locator).toBeVisible() failed" type="expect.toBeVisible">
+<![CDATA[  [chromium] › ReportingTests.spec.ts:74:5 › demowebshop User Login Tests › @P1 @Sanity demoblaze Login test 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('link', { name: 'Log out' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('link', { name: 'Log out' }) with timeout 5000ms
+      - waiting for getByRole('link', { name: 'Log out' })
+
+
+      78 |         await page.locator('#loginpassword').fill('test@123X');
+      79 |         await page.getByRole('button', { name: 'Log in' }).click();
+    > 80 |         await expect(page.getByRole('link', { name: 'Log out' })).toBeVisible();
+         |                                                                   ^
+      81 |         await expect(page.locator('#nameofuser')).toContainText('Welcome pavanol');
+      82 |
+      83 |     });
+        at /Users/AmeerShaik/Playwright/PlaywrightProject_2/tests/ReportingTests.spec.ts:80:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/trace.zip
+    Usage:
+
+        npx playwright show-trace ../test-results/ReportingTests-demowebshop-5ef4c-Sanity-demoblaze-Login-test-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+]]>
+</failure>
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,11 @@
+{
+    "firstname" : "I am a",
+    "lastname" : "Tourist",
+    "totalprice" : 111,
+    "depositpaid" : false,
+    "bookingdates" : {
+        "checkin" : "2026-12-25",
+        "checkout" : "2027-01-01"
+    },
+    "additionalneeds" : "NewYearFest"
+}

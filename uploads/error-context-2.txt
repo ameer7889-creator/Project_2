@@ -1,0 +1,77 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: DatePicker.spec.ts >> Date picker test
+- Location: tests/DatePicker.spec.ts:22:1
+
+# Error details
+
+```
+Error: locator.click: Target page, context or browser has been closed
+Call log:
+  - waiting for locator('.ui-datepicker-prev')
+    - locator resolved to <a title="Prev" data-event="click" data-handler="prev" class="ui-datepicker-prev ui-corner-all">…</a>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect, Page } from '@playwright/test'
+  2  | 
+  3  | async function selectDate(page: Page, targetYear: string, targetMonth: string, targetDate: string, isFuture: boolean) {
+  4  |     while (true) {
+  5  | 
+  6  |         const currentMonth = await page.locator('.ui-datepicker-month').textContent();
+  7  |         const currentYear = await page.locator('.ui-datepicker-year').textContent();
+  8  | 
+  9  |         if (currentMonth === targetMonth && currentYear == targetYear) {
+  10 |             break;
+  11 |         }
+  12 | 
+  13 |         if (isFuture) {
+  14 |             await page.locator('.ui-datepicker-next').click(); //Next button
+  15 |         }
+  16 |         else {
+> 17 |             await page.locator('.ui-datepicker-prev').click(); //Previous button
+     |                                                       ^ Error: locator.click: Target page, context or browser has been closed
+  18 |         }
+  19 |     }
+  20 | }
+  21 | 
+  22 | test('Date picker test', async ({ page }) => {
+  23 |     await page.goto('https://sdetqa.vercel.app/autoplay.html')
+  24 |     const dateInput = page.locator('#datepicker1');
+  25 |     await expect(dateInput).toBeVisible();
+  26 | 
+  27 |     //Approach 1: Direclty set the date using fill()
+  28 |     //await dateInput.fill("08/15/2026");
+  29 | 
+  30 |     //Approach 2. select date through calnedar
+  31 |     //clicking on date picker
+  32 |     await dateInput.click();
+  33 | 
+  34 |     //Target date(past/future)
+  35 |     const targetYear = '2023';
+  36 |     const targetMonth = 'Dec';
+  37 |     const targetDate = '31';
+  38 | 
+  39 |     //select date from calendar
+  40 |     //calling re-uable function to select date
+  41 |     await selectDate(page, targetYear, targetMonth, targetDate, false);//futureDate = true, pasDate = false
+  42 | 
+  43 |     //await expect(dateInput).toHaveValue('01/01/2027')
+  44 | 
+  45 | })
+```
